@@ -1,0 +1,43 @@
+name: Sync upstream
+
+# 每天定时检查上游 nezhahq/admin-frontend，把上游新版自动合并到本仓库。
+# 本地定制（粉色皮肤 / 简体中文 / 图标按需加载）通过 merge 保留；若与上游
+# 改动冲突，本工作流会中止并标红告警，需人工在本地解决，不会强推覆盖。
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/nezhahq/admin-frontend.git
+          git fetch upstream main
+
+      - name: Merge upstream and push
+        run: |
+          git checkout main
+          if git merge upstream/main --no-edit; then
+            git push origin main
+          else
+            git merge --abort
+            echo "::error::与上游 nezhahq/admin-frontend 合并出现冲突，请在本地解决后再同步"
+            exit 1
+          fi
