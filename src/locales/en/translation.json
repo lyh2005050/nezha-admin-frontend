@@ -11,6 +11,9 @@
     "NetworkError": "Network Error",
     "LoginFirst": "Please Log in first",
     "CurrentTime": "Current Time",
+    "GreetingHi": "Hi, {{username}}",
+    "GreetingFrom": "from {{ip}}",
+    "ThemeToggle": "Toggle theme",
     "Results": {
         "UsernameMin": "Username must be at least {{number}} characters.",
         "PasswordRequired": "Password cannot be empty.",

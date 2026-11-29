@@ -66,7 +66,7 @@ const resources = {
 }
 
 const getStoredLanguage = () => {
-    return localStorage.getItem("language") || "en-US"
+    return localStorage.getItem("language") || "zh-CN"
 }
 
 i18n.use(initReactI18next).init({

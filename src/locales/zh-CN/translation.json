@@ -11,6 +11,9 @@
     "NetworkError": "网络错误",
     "LoginFirst": "请先登录",
     "CurrentTime": "当前时间",
+    "GreetingHi": "你好，{{username}}",
+    "GreetingFrom": "来自 {{ip}}",
+    "ThemeToggle": "切换主题",
     "Results": {
         "UsernameMin": "用户名必须至少有 {{number}} 个字符。",
         "PasswordRequired": "密码不能为空。",

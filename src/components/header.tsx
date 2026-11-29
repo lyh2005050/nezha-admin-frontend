@@ -404,9 +404,9 @@ function Overview() {
             {profile && (
                 <div className="flex items-center gap-1.5">
                     <div className="flex gap-1.5 text-sm font-semibold">
-                        👋 Hi, {profile?.username}
+                        👋 {t("GreetingHi", { username: profile?.username })}
                         {profile?.login_ip && (
-                            <p className="font-medium opacity-45">from {profile?.login_ip}</p>
+                            <p className="font-medium opacity-45">{t("GreetingFrom", { ip: profile?.login_ip })}</p>
                         )}
                     </div>
                 </div>

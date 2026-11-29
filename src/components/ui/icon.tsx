@@ -9,18 +9,6 @@ type ParsedIconMarkup = {
     path: string
 }
 
-const simpleIconModules = import.meta.glob("/node_modules/simple-icons/icons/*.svg", {
-    query: "?raw",
-    import: "default",
-})
-
-const iconLoadersBySlug = Object.fromEntries(
-    Object.entries(simpleIconModules).map(([path, loader]) => [
-        path.slice(path.lastIndexOf("/") + 1, -".svg".length),
-        loader as () => Promise<string>,
-    ]),
-)
-
 const iconMarkupCache = new Map<string, IconMarkupState>()
 
 function toProviderSlug(provider: string) {
@@ -30,9 +18,14 @@ function toProviderSlug(provider: string) {
         .toLowerCase()
 }
 
-function loadProviderIconMarkup(provider: string) {
-    const loader = iconLoadersBySlug[toProviderSlug(provider)]
-    return loader ? loader() : null
+// 图标作为静态资源放在 public/icons/，由浏览器按需 fetch，
+// 避免构建期内联上千个 SVG 撑爆文件描述符。
+async function loadProviderIconMarkup(provider: string) {
+    const slug = toProviderSlug(provider)
+    const url = `${import.meta.env.BASE_URL}icons/${slug}.svg`
+    const res = await fetch(url, { credentials: "same-origin" })
+    if (!res.ok) return null
+    return res.text()
 }
 
 function parseIconMarkup(markup: string): ParsedIconMarkup | null {
