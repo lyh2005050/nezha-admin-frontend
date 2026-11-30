@@ -236,7 +236,7 @@ export default function SettingsPage() {
                                                                             {t("Community")}
                                                                         </span>
                                                                     ) : (
-                                                                        <span className="px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs">
+                                                                        <span className="px-1.5 py-0.5 rounded-md bg-accent text-accent-foreground text-xs">
                                                                             {t("Official")}
                                                                         </span>
                                                                     )}
@@ -253,7 +253,7 @@ export default function SettingsPage() {
                                                                     )}
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
-                                                                    className="text-sm text-blue-600 hover:text-blue-800 hover:underline"
+                                                                    className="text-sm text-primary hover:brightness-110 hover:underline"
                                                                 >
                                                                     {template.repository}
                                                                 </a>
