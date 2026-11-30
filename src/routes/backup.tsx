@@ -344,7 +344,7 @@ function SetupStep({
                     {index}
                 </span>
                 <CardTitle className="text-lg">{title}</CardTitle>
-                {done && <span className="text-sm text-green-600">{t("Backup.Setup.Done")}</span>}
+                {done && <span className="text-sm text-primary">{t("Backup.Setup.Done")}</span>}
             </CardHeader>
             {!disabled && <CardContent>{children}</CardContent>}
         </Card>
@@ -368,7 +368,7 @@ function RestoreStatusBanner({
             className={cn(
                 "mb-4 rounded border p-3 text-sm",
                 ok
-                    ? "border-green-600/40 bg-green-50 dark:bg-green-950/30"
+                    ? "border-border/40 bg-accent dark:bg-primary/30"
                     : "border-destructive bg-destructive/10",
             )}
         >

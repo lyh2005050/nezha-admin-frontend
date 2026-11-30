@@ -575,7 +575,7 @@ function PrepareResult({
                 {result.checks.map((c) => (
                     <li key={c.code} className="flex items-start gap-2">
                         {c.ok ? (
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         ) : (
                             <XCircle className="text-destructive mt-0.5 h-4 w-4 shrink-0" />
                         )}
