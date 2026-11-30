@@ -55,7 +55,7 @@ interface ServiceCardProps {
 const serviceFormSchema = z.object({
     cover: z.coerce.number().int().min(0),
     display_index: z.coerce.number().int(),
-    duration: z.coerce.number().int().min(30),
+    duration: z.coerce.number().int().min(1),
     enable_trigger_task: asOptionalField(z.boolean()),
     hide_for_guest: asOptionalField(z.boolean()),
     fail_trigger_tasks: z.array(z.number()),
@@ -95,7 +95,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ data, mutate }) => {
                   target: "",
                   max_latency: 0.0,
                   min_latency: 0.0,
-                  duration: 30,
+                  duration: 1,
                   notification_group_id: 0,
                   fail_trigger_tasks: [],
                   fail_trigger_tasks_raw: "",
@@ -276,7 +276,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ data, mutate }) => {
                                         <FormItem>
                                             <FormLabel>{t("Interval")} (s)</FormLabel>
                                             <FormControl>
-                                                <Input type="number" placeholder="30" {...field} />
+                                                <Input type="number" placeholder="1" {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
