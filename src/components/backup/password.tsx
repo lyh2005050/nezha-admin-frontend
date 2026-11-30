@@ -253,7 +253,7 @@ export function RecoveryKeyDialog({
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <div className="space-y-3">
-                    <div className="rounded border border-amber-500/40 bg-amber-100 p-3 text-sm dark:bg-amber-950/40">
+                    <div className="rounded border border-pink-500/40 bg-pink-100 p-3 text-sm dark:bg-pink-950/40">
                         {t("Backup.RecoveryKey.Warning")}
                     </div>
                     <code

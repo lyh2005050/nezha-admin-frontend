@@ -232,7 +232,7 @@ export default function SettingsPage() {
                                                                         {template.author}
                                                                     </span>
                                                                     {!template.is_official ? (
-                                                                        <span className="px-1.5 py-0.5 rounded-md bg-red-100 text-red-800 text-xs">
+                                                                        <span className="px-1.5 py-0.5 rounded-md bg-pink-100 text-pink-800 text-xs">
                                                                             {t("Community")}
                                                                         </span>
                                                                     ) : (
@@ -272,11 +272,11 @@ export default function SettingsPage() {
                                     {!config?.frontend_templates?.find(
                                         (t) => t.path === field.value,
                                     )?.is_official && (
-                                        <div className="mt-2 text-sm text-yellow-700 dark:text-yellow-200 bg-yellow-100 dark:bg-yellow-900 border border-yellow-200 dark:border-yellow-700 rounded-md p-2">
+                                        <div className="mt-2 text-sm text-pink-700 dark:text-pink-200 bg-pink-100 dark:bg-pink-900 border border-pink-200 dark:border-pink-700 rounded-md p-2">
                                             <div className="font-medium text-lg mb-1">
                                                 {t("CommunityThemeWarning")}
                                             </div>
-                                            <div className="text-yellow-700 dark:text-yellow-200">
+                                            <div className="text-pink-700 dark:text-pink-200">
                                                 {t("CommunityThemeDescription")}
                                             </div>
                                         </div>

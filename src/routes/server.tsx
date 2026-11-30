@@ -291,7 +291,7 @@ export default function ServerPage() {
                     <BatchMoveServerIcon serverIds={selectedRows.map((r) => r.original.id)} />
                     <ServerConfigCardBatch
                         sid={selectedRows.map((r) => r.original.id)}
-                        className="shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] bg-yellow-600 text-white hover:bg-yellow-500 dark:hover:bg-yellow-700 rounded-lg"
+                        className="shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] bg-rose-600 text-white hover:bg-rose-500 dark:hover:bg-rose-700 rounded-lg"
                     />
                     <InstallCommandsMenu className="shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] bg-primary text-primary-foreground hover:bg-primary/90 dark:hover:bg-primary rounded-lg" />
                 </HeaderButtonGroup>

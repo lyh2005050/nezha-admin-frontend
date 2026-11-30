@@ -442,7 +442,7 @@ export function RestoreDialog({
                             </Label>
                             <p className="font-mono text-sm break-all">
                                 {(result.name ?? "").slice(0, -confirmWord.length || undefined)}
-                                <mark className="bg-amber-200 dark:bg-amber-800 rounded px-0.5">
+                                <mark className="bg-pink-200 dark:bg-pink-800 rounded px-0.5">
                                     {confirmWord}
                                 </mark>
                             </p>
@@ -469,7 +469,7 @@ export function RestoreDialog({
                             </div>
                         )}
                         {requires.reauth_needed && (
-                            <div className="rounded border border-amber-500/40 bg-amber-100 p-3 text-sm dark:bg-amber-950/40">
+                            <div className="rounded border border-pink-500/40 bg-pink-100 p-3 text-sm dark:bg-pink-950/40">
                                 <p>{t("Backup.Restore.ReauthNeeded")}</p>
                                 <Button
                                     type="button"
@@ -596,7 +596,7 @@ function PrepareResult({
                             className={
                                 w.require_ack
                                     ? "rounded border border-destructive bg-destructive/10 p-2"
-                                    : "rounded border border-amber-500/40 bg-amber-100 p-2 dark:bg-amber-950/40"
+                                    : "rounded border border-pink-500/40 bg-pink-100 p-2 dark:bg-pink-950/40"
                             }
                         >
                             <p>

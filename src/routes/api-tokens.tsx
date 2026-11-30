@@ -323,7 +323,7 @@ function RevealedTokenDialog({
                 </DialogHeader>
                 {token && (
                     <div className="space-y-3">
-                        <div className="rounded border border-amber-500/40 bg-amber-100 dark:bg-amber-950/40 p-3 text-sm">
+                        <div className="rounded border border-pink-500/40 bg-pink-100 dark:bg-pink-950/40 p-3 text-sm">
                             {t("ApiTokenStoreSafely")}
                         </div>
                         <code className="block break-all rounded bg-muted p-3 font-mono text-xs">
