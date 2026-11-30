@@ -17,7 +17,6 @@ import { toast } from "sonner"
 
 enum OSTypes {
     Linux = 1,
-    macOS,
     Windows,
 }
 
@@ -108,14 +107,6 @@ export const InstallCommandsMenu = forwardRef<HTMLButtonElement, InstallCommands
                     <DropdownMenuItem
                         className="nezha-copy"
                         onClick={async () => {
-                            switchState(OSTypes.macOS)
-                        }}
-                    >
-                        macOS
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                        className="nezha-copy"
-                        onClick={async () => {
                             switchState(OSTypes.Windows)
                         }}
                     >
@@ -154,8 +145,7 @@ const generateCommand = (
     const env_win = envWinParts.join("")
 
     switch (type) {
-        case OSTypes.Linux:
-        case OSTypes.macOS: {
+        case OSTypes.Linux: {
             return `curl -L https://raw.githubusercontent.com/nezhahq/scripts/main/agent/install.sh -o agent.sh && chmod +x agent.sh && env ${env} ./agent.sh`
         }
         case OSTypes.Windows: {
