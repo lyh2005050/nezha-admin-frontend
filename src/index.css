@@ -48,30 +48,30 @@
 
 :root {
     --radius: 0.5rem;
-    --background: 330 100% 98%;
-    --foreground: 330 30% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 330 30% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 330 30% 12%;
-    --primary: 335 70% 42%;
+    --background: 335 35% 16%;
+    --foreground: 330 25% 95%;
+    --card: 335 30% 19%;
+    --card-foreground: 330 25% 95%;
+    --popover: 335 30% 18%;
+    --popover-foreground: 330 25% 95%;
+    --primary: 335 65% 62%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 330 40% 95%;
-    --secondary-foreground: 330 30% 16%;
-    --muted: 330 30% 96%;
-    --muted-foreground: 330 15% 45%;
-    --accent: 330 60% 95%;
-    --accent-foreground: 330 50% 35%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 335 25% 24%;
+    --secondary-foreground: 330 20% 95%;
+    --muted: 335 22% 22%;
+    --muted-foreground: 330 15% 75%;
+    --accent: 335 30% 26%;
+    --accent-foreground: 330 20% 95%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 330 25% 89%;
-    --input: 330 25% 89%;
-    --ring: 335 70% 42%;
-    --chart-1: 335 68% 48%;
+    --border: 335 20% 26%;
+    --input: 335 20% 26%;
+    --ring: 335 65% 62%;
+    --chart-1: 335 65% 58%;
     --chart-2: 288 76% 55%;
     --chart-3: 340 70% 62%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 65%;
 }
 
 .dark {
@@ -109,7 +109,7 @@
     body {
         @apply bg-background text-foreground;
         font-family: "DFPShaoNvW5", ui-sans-serif, system-ui, Avenir, Helvetica, Arial, sans-serif;
-        background-image: linear-gradient(160deg, hsl(330 100% 97%) 0%, hsl(330 100% 93%) 100%);
+        background-image: linear-gradient(160deg, hsl(335 35% 18%) 0%, hsl(335 30% 12%) 100%);
         background-attachment: fixed;
     }
 
