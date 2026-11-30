@@ -699,7 +699,11 @@ export const AlertRuleCard: React.FC<AlertRuleCardProps> = ({ data, mutate }) =>
                                     name="logic_op"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>条件组合</FormLabel>
+                                            <FormLabel>
+                                                {t("LogicOp", {
+                                                    defaultValue: "条件组合",
+                                                })}
+                                            </FormLabel>
                                             <Select
                                                 onValueChange={(v) =>
                                                     field.onChange(Number(v))
@@ -734,7 +738,10 @@ export const AlertRuleCard: React.FC<AlertRuleCardProps> = ({ data, mutate }) =>
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel>
-                                                恢复静默期（秒，0 关闭）
+                                                {t("RecoveryCooldownLabel", {
+                                                    defaultValue:
+                                                        "恢复静默期（秒，0 关闭）",
+                                                })}
                                             </FormLabel>
                                             <FormControl>
                                                 <Input

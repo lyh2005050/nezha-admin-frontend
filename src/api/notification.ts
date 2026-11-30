@@ -20,3 +20,7 @@ export const deleteNotification = async (id: number[]): Promise<void> => {
 export const getNotification = async (): Promise<ModelNotification[]> => {
     return fetcher<ModelNotification[]>(FetcherMethod.GET, "/api/v1/notification", null)
 }
+
+export const testNotification = async (id: number): Promise<void> => {
+    return fetcher<void>(FetcherMethod.POST, `/api/v1/notification/${id}/test`)
+}

@@ -15,7 +15,7 @@ import {
     TableRow,
 } from "@/components/ui/table"
 import { selectableTableFeatures } from "@/lib/table"
-import { ModelAlertRule, triggerModes } from "@/types"
+import { ModelAlertRule, logicOps, triggerModes } from "@/types"
 import { ColumnDef, flexRender, useTable } from "@tanstack/react-table"
 import { useEffect, useMemo } from "react"
 import { useTranslation } from "react-i18next"
@@ -86,6 +86,19 @@ export default function AlertRulePage() {
                 header: t("TriggerMode"),
                 accessorKey: "trigger Mode",
                 accessorFn: (row) => triggerModes[row.trigger_mode] || "",
+            },
+            {
+                header: t("LogicOp"),
+                accessorKey: "logicOp",
+                accessorFn: (row) => logicOps[row.logic_op] || logicOps[0],
+            },
+            {
+                header: t("RecoveryCooldown"),
+                accessorKey: "recoveryCooldown",
+                accessorFn: (row) =>
+                    row.recovery_cooldown
+                        ? `${row.recovery_cooldown}s`
+                        : t("Off"),
             },
             {
                 header: t("Rules"),

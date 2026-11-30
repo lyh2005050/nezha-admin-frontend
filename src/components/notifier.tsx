@@ -1,4 +1,4 @@
-import { createNotification, updateNotification } from "@/api/notification"
+import { createNotification, testNotification, updateNotification } from "@/api/notification"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -120,6 +120,23 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
     })
 
     const [open, setOpen] = useState(false)
+    const [testing, setTesting] = useState(false)
+
+    const onTest = async () => {
+        if (!data?.id) return
+        setTesting(true)
+        try {
+            await testNotification(data.id)
+            toast(t("TestSentSuccessfully"))
+        } catch (e) {
+            console.error(e)
+            toast(t("Error"), {
+                description: t("Results.UnExpectedError"),
+            })
+        } finally {
+            setTesting(false)
+        }
+    }
 
     const channelType = Number(form.watch("channel_type") ?? 0)
     const channelDef = channelByValue(channelType)
@@ -187,7 +204,7 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
                                     name="channel_type"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>通知渠道</FormLabel>
+                                            <FormLabel>{t("ChannelType")}</FormLabel>
                                             <Select
                                                 onValueChange={(v) =>
                                                     field.onChange(Number(v))
@@ -451,6 +468,17 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
                                     )}
                                 />
                                 <DialogFooter className="justify-end">
+                                    {data?.id && (
+                                        <Button
+                                            type="button"
+                                            className="my-2"
+                                            variant="outline"
+                                            disabled={testing}
+                                            onClick={onTest}
+                                        >
+                                            {testing ? t("Sending") : t("SendTest")}
+                                        </Button>
+                                    )}
                                     <DialogClose asChild>
                                         <Button type="button" className="my-2" variant="secondary">
                                             {t("Close")}
