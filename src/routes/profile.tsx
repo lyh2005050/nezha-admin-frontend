@@ -68,7 +68,7 @@ export default function ProfilePage() {
                     </Avatar>
                     <div>
                         <p className="justify-center text-3xl font-semibold">{profile.username}</p>
-                        <p className="text-gray-400">IP: {profile.login_ip || "Unknown"}</p>
+                        <p className="text-muted-foreground">IP: {profile.login_ip || "Unknown"}</p>
                     </div>
                     {isDesktop && (
                         <ProfileCard className="flex mt-4 justify-center items-center max-w-[300px] rounded-lg" />

@@ -448,7 +448,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                         <Button
                                                             type="button"
                                                             variant="outline"
-                                                            className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700 ml-2"
+                                                            className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary ml-2"
                                                             onClick={() =>
                                                                 patchPublicNote(
                                                                     "billingDataMod.startDate",
@@ -530,7 +530,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                             <Button
                                                                 type="button"
                                                                 variant="outline"
-                                                                className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700"
+                                                                className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary"
                                                                 onClick={toggleEndNoExpiryLocal}
                                                             >
                                                                 {publicNoteObj.billingDataMod
@@ -543,7 +543,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                             <Button
                                                                 type="button"
                                                                 variant="outline"
-                                                                className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700"
+                                                                className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary"
                                                                 onClick={() =>
                                                                     patchPublicNote(
                                                                         "billingDataMod.endDate",
@@ -678,7 +678,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                             <Button
                                                                 type="button"
                                                                 variant="outline"
-                                                                className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700"
+                                                                className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary"
                                                                 onClick={() =>
                                                                     patchPublicNote(
                                                                         "billingDataMod.cycle",
@@ -732,7 +732,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                             <Button
                                                                 type="button"
                                                                 variant="outline"
-                                                                className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700"
+                                                                className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary"
                                                                 onClick={() =>
                                                                     patchPublicNote(
                                                                         "billingDataMod.amount",
@@ -745,7 +745,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                             <Button
                                                                 type="button"
                                                                 variant="outline"
-                                                                className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700"
+                                                                className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary"
                                                                 onClick={() =>
                                                                     patchPublicNote(
                                                                         "billingDataMod.amount",
@@ -820,7 +820,7 @@ export const ServerCard: React.FC<ServerCardProps> = ({ data, mutate }) => {
                                                             <Button
                                                                 type="button"
                                                                 variant="outline"
-                                                                className="text-xs px-2 py-0 h-auto bg-gray-200 dark:bg-gray-700"
+                                                                className="text-xs px-2 py-0 h-auto bg-secondary dark:bg-primary"
                                                                 onClick={() =>
                                                                     patchPublicNote(
                                                                         "planDataMod.trafficType",
