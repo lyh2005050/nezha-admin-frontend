@@ -32,7 +32,12 @@ import {
 import { IconButton } from "@/components/xui/icon-button"
 import { asOptionalField } from "@/lib/utils"
 import { ModelNotification } from "@/types"
-import { nrequestMethods, nrequestTypes } from "@/types"
+import {
+    channelByValue,
+    nrequestMethods,
+    nrequestTypes,
+    notificationChannels,
+} from "@/types"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
@@ -50,7 +55,11 @@ interface NotifierCardProps {
 
 const notificationFormSchema = z.object({
     name: z.string().min(1),
-    url: z.string().url(),
+    channel_type: z.coerce.number().int().min(0).max(10),
+    channel_token: z.string().optional(),
+    channel_target: z.string().optional(),
+    channel_extra: z.string().optional(),
+    url: z.string().optional(),
     request_method: z.coerce.number().int().min(1).max(255),
     request_type: z.coerce.number().int().min(1).max(255),
     request_header: z.string(),
@@ -73,6 +82,10 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
         source
             ? {
                   name: source.name ?? "",
+                  channel_type: source.channel_type ?? 0,
+                  channel_token: source.channel_token ?? "",
+                  channel_target: source.channel_target ?? "",
+                  channel_extra: source.channel_extra ?? "",
                   url: source.url ?? "",
                   request_method: source.request_method ?? 1,
                   request_type: source.request_type ?? 1,
@@ -84,6 +97,10 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
               }
             : {
                   name: "",
+                  channel_type: 0,
+                  channel_token: "",
+                  channel_target: "",
+                  channel_extra: "",
                   url: "",
                   request_method: 1,
                   request_type: 1,
@@ -103,6 +120,9 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
     })
 
     const [open, setOpen] = useState(false)
+
+    const channelType = Number(form.watch("channel_type") ?? 0)
+    const channelDef = channelByValue(channelType)
 
     // 编辑弹窗每次打开都要用当前这一行的数据重置表单。表单的初始值只在组件挂载时
     // 读取一次，而这个组件会跨列表刷新一直存活：不重置的话，保存后再打开看到的
@@ -164,17 +184,120 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
                                 />
                                 <FormField
                                     control={form.control}
-                                    name="url"
+                                    name="channel_type"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>URL</FormLabel>
-                                            <FormControl>
-                                                <Input {...field} />
-                                            </FormControl>
+                                            <FormLabel>通知渠道</FormLabel>
+                                            <Select
+                                                onValueChange={(v) =>
+                                                    field.onChange(Number(v))
+                                                }
+                                                defaultValue={`${field.value}`}
+                                            >
+                                                <FormControl>
+                                                    <SelectTrigger>
+                                                        <SelectValue placeholder="Channel" />
+                                                    </SelectTrigger>
+                                                </FormControl>
+                                                <SelectContent>
+                                                    {notificationChannels.map(
+                                                        (c) => (
+                                                            <SelectItem
+                                                                key={c.value}
+                                                                value={`${c.value}`}
+                                                            >
+                                                                {c.label}
+                                                            </SelectItem>
+                                                        ),
+                                                    )}
+                                                </SelectContent>
+                                            </Select>
                                             <FormMessage />
                                         </FormItem>
                                     )}
                                 />
+                                {channelDef.url && (
+                                    <FormField
+                                        control={form.control}
+                                        name="url"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>
+                                                    {channelDef.urlLabel ?? "URL"}
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                )}
+                                {channelDef.token && (
+                                    <FormField
+                                        control={form.control}
+                                        name="channel_token"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>
+                                                    {channelDef.tokenLabel}
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input
+                                                        type="password"
+                                                        autoComplete="off"
+                                                        placeholder={channelDef.tokenHint}
+                                                        {...field}
+                                                    />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                )}
+                                {channelDef.target && (
+                                    <FormField
+                                        control={form.control}
+                                        name="channel_target"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>
+                                                    {channelDef.targetLabel}
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input
+                                                        placeholder={channelDef.targetHint}
+                                                        {...field}
+                                                    />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                )}
+                                {channelDef.extra && (
+                                    <FormField
+                                        control={form.control}
+                                        name="channel_extra"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>
+                                                    {channelDef.extraLabel}
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Textarea
+                                                        className="resize-y"
+                                                        placeholder={channelDef.extraHint}
+                                                        {...field}
+                                                    />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                )}
+                                {channelDef.webhook && (
+                                <>
                                 <FormField
                                     control={form.control}
                                     name="request_method"
@@ -265,6 +388,8 @@ export const NotifierCard: React.FC<NotifierCardProps> = ({ data, mutate }) => {
                                         </FormItem>
                                     )}
                                 />
+                                </>
+                                )}
                                 <FormField
                                     control={form.control}
                                     name="verify_tls"

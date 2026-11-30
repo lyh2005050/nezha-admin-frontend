@@ -211,7 +211,8 @@ export default function Header() {
                                     asChild
                                     active={
                                         location.pathname === "/dashboard/notification" ||
-                                        location.pathname === "/dashboard/alert-rule"
+                                        location.pathname === "/dashboard/alert-rule" ||
+                                        location.pathname === "/dashboard/alert-event"
                                     }
                                     className={navigationMenuTriggerStyle()}
                                 >

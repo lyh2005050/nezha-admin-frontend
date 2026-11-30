@@ -162,9 +162,13 @@ export interface ModelAlertRule {
     /** 失败时执行的触发任务id */
     fail_trigger_tasks: number[]
     id: number
+    /** 规则间组合: 0=AND 1=OR */
+    logic_op: number
     name: string
     /** 该报警规则所在的通知组 */
     notification_group_id: number
+    /** 恢复通知静默秒数 */
+    recovery_cooldown: number
     /** 恢复时执行的触发任务id */
     recover_trigger_tasks: number[]
     rules: ModelRule[]
@@ -177,14 +181,31 @@ export interface ModelAlertRuleForm {
     enable?: boolean
     /** 失败时触发的任务id */
     fail_trigger_tasks: number[]
+    /** 规则间组合: 0=AND 1=OR */
+    logic_op?: number
     /** @minLength 1 */
     name: string
     notification_group_id: number
+    /** 恢复通知静默秒数 */
+    recovery_cooldown?: number
     /** 恢复时触发的任务id */
     recover_trigger_tasks: number[]
     rules: ModelRule[]
     /** @default 0 */
     trigger_mode: number
+}
+
+export interface ModelAlertEvent {
+    created_at: string
+    detail?: string
+    id: number
+    level: string
+    message: string
+    resolved_at?: string
+    rule_id: number
+    server_id: number
+    server_name: string
+    status: string
 }
 
 export interface ModelBatchMoveServerForm {
@@ -418,6 +439,11 @@ export interface ModelNATForm {
 }
 
 export interface ModelNotification {
+    channel_extra?: string
+    channel_target?: string
+    channel_token?: string
+    /** 渠道类型: 0=自定义Webhook 1=Telegram 2=Bark 3=Ntfy 4=Gotify 5=Server酱 6=钉钉 7=飞书 8=企微 9=Discord 10=SMTP */
+    channel_type: number
     created_at: string
     id: number
     name: string
@@ -432,6 +458,11 @@ export interface ModelNotification {
 }
 
 export interface ModelNotificationForm {
+    channel_extra?: string
+    channel_target?: string
+    channel_token?: string
+    /** 渠道类型: 0=自定义Webhook 1=Telegram 2=Bark 3=Ntfy 4=Gotify 5=Server酱 6=钉钉 7=飞书 8=企微 9=Discord 10=SMTP */
+    channel_type?: number
     /** @minLength 1 */
     name: string
     request_body: string
@@ -439,7 +470,7 @@ export interface ModelNotificationForm {
     request_method: number
     request_type: number
     skip_check?: boolean
-    url: string
+    url?: string
     verify_tls?: boolean
 }
 

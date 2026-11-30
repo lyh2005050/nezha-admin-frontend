@@ -8,12 +8,15 @@ export const NotificationTab = ({ className }: { className?: string }) => {
 
     return (
         <Tabs defaultValue={location.pathname} className={className}>
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="/dashboard/notification" asChild>
                     <Link to="/dashboard/notification">{t("Notifier")}</Link>
                 </TabsTrigger>
                 <TabsTrigger value="/dashboard/alert-rule" asChild>
                     <Link to="/dashboard/alert-rule">{t("AlertRule")}</Link>
+                </TabsTrigger>
+                <TabsTrigger value="/dashboard/alert-event" asChild>
+                    <Link to="/dashboard/alert-event">告警历史</Link>
                 </TabsTrigger>
             </TabsList>
         </Tabs>

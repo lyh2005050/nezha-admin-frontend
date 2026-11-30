@@ -23,6 +23,7 @@ import NATPage from "./routes/nat"
 import NotificationGroupPage from "./routes/notification-group"
 import ServerGroupPage from "./routes/server-group"
 import AlertRulePage from "./routes/alert-rule"
+import AlertEventPage from "./routes/alert-event"
 import NotificationPage from "./routes/notification"
 import OnlineUserPage from "./routes/online-user"
 import ProfilePage from "./routes/profile"
@@ -88,6 +89,10 @@ const router = createBrowserRouter([
                         <AlertRulePage />
                     </NotificationProvider>
                 ),
+            },
+            {
+                path: "/dashboard/alert-event",
+                element: <AlertEventPage />,
             },
             {
                 path: "/dashboard/ddns",

@@ -33,7 +33,7 @@ import { IconButton } from "@/components/xui/icon-button"
 import { useNotification } from "@/hooks/useNotfication"
 import { conv } from "@/lib/utils"
 import { ModelAlertRule } from "@/types"
-import { triggerModes } from "@/types"
+import { logicOps, triggerModes } from "@/types"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
@@ -88,6 +88,8 @@ const alertRuleFormSchema = z.object({
     recover_trigger_tasks_raw: z.string(),
     notification_group_id: z.coerce.number().int(),
     trigger_mode: z.coerce.number().int().min(0),
+    logic_op: z.coerce.number().int().min(0).max(1),
+    recovery_cooldown: z.coerce.number().int().min(0).optional(),
     enable: z.boolean().optional(),
 })
 
@@ -117,6 +119,8 @@ export const AlertRuleCard: React.FC<AlertRuleCardProps> = ({ data, mutate }) =>
                   recover_trigger_tasks_raw: "",
                   notification_group_id: 0,
                   trigger_mode: 0,
+                  logic_op: 0,
+                  recovery_cooldown: 0,
               }
 
     const form = useForm<AlertRuleFormInput, unknown, AlertRuleFormData>({
@@ -686,6 +690,67 @@ export const AlertRuleCard: React.FC<AlertRuleCardProps> = ({ data, mutate }) =>
                                                     ))}
                                                 </SelectContent>
                                             </Select>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="logic_op"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>条件组合</FormLabel>
+                                            <Select
+                                                onValueChange={(v) =>
+                                                    field.onChange(Number(v))
+                                                }
+                                                defaultValue={`${field.value}`}
+                                            >
+                                                <FormControl>
+                                                    <SelectTrigger>
+                                                        <SelectValue />
+                                                    </SelectTrigger>
+                                                </FormControl>
+                                                <SelectContent>
+                                                    {Object.entries(logicOps).map(
+                                                        ([k, v]) => (
+                                                            <SelectItem
+                                                                key={k}
+                                                                value={k}
+                                                            >
+                                                                {v}
+                                                            </SelectItem>
+                                                        ),
+                                                    )}
+                                                </SelectContent>
+                                            </Select>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="recovery_cooldown"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>
+                                                恢复静默期（秒，0 关闭）
+                                            </FormLabel>
+                                            <FormControl>
+                                                <Input
+                                                    type="number"
+                                                    min={0}
+                                                    placeholder="0"
+                                                    value={String(field.value ?? "")}
+                                                    onChange={(e) =>
+                                                        field.onChange(
+                                                            e.target.value
+                                                                ? Number(e.target.value)
+                                                                : 0,
+                                                        )
+                                                    }
+                                                />
+                                            </FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
