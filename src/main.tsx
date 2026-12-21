@@ -66,7 +66,7 @@ const router = createBrowserRouter([
             {
                 path: "/dashboard/service",
                 element: (
-                    <ServerProvider withServer>
+                    <ServerProvider withServer withServerGroup>
                         <NotificationProvider withNotifierGroup>
                             <ServicePage />
                         </NotificationProvider>
@@ -87,7 +87,7 @@ const router = createBrowserRouter([
                 path: "/dashboard/alert-rule",
                 element: (
                     <NotificationProvider withNotifierGroup>
-                        <AlertRulePage />
+                        <ServerProvider withServer><AlertRulePage /></ServerProvider>
                     </NotificationProvider>
                 ),
             },
